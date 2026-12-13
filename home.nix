@@ -1,0 +1,68 @@
+{
+  config,
+  pkgs,
+  ...
+}: {
+  home.username = "henri";
+  home.homeDirectory = "/home/henri";
+
+  home.stateVersion = "26.11";
+
+  home.packages = with pkgs; [
+    alejandra
+    bitwarden-desktop
+    bitwarden-cli
+    fetch
+    nerd-fonts.jetbrains-mono
+    secretspec
+  ];
+
+  programs.fish = {
+    enable = true;
+    interactiveShellInit = ''
+      source /usr/share/cachyos-fish-config/cachyos-config.fish
+    '';
+    shellAliases = {
+      hms = "nh home switch";
+      update = "sudo pacman -Syu";
+    };
+  };
+
+  programs.nh = {
+    enable = true;
+    flake = "/home/henri/nixconf";
+  };
+
+  programs.starship = {
+    enable = true;
+    enableFishIntegration = true;
+    settings = fromTOML (builtins.readFile ./config/starship/starship.toml);
+  };
+
+  programs.wezterm = {
+      enable = true;
+      extraConfig = builtins.readFile ./config/wezterm/.wezterm.lua;
+    };
+
+  programs.zed-editor = {
+    enable = true;
+  };
+
+  targets.genericLinux.enable = true;
+
+  home.file = {
+    ".config/fastfetch/config.jsonc".source = ./config/fastfetch/config.jsonc;
+  };
+
+  home.sessionVariables = {
+    ZED_ALLOW_EMULATED_GPU = 1;
+    SSH_AUTH_SOCK = "${config.home.homeDirectory}/.bitwarden-ssh-agent.sock";
+  };
+
+  systemd.user.sessionVariables = {
+    ZED_ALLOW_EMULATED_GPU = 1;
+    SSH_AUTH_SOCK = "${config.home.homeDirectory}/.bitwarden-ssh-agent.sock";
+  };
+
+  programs.home-manager.enable = true;
+}
