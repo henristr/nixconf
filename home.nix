@@ -29,6 +29,7 @@
       expdesktop = "cd ~/nixconf && nix run github:nix-community/plasma-manager > modules/plasma/plasma.nix";
       hms = "nh home switch";
       update = "sudo pacman -Syu";
+      zed = "zeditor";
     };
   };
 
