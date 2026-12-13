@@ -18,6 +18,7 @@
     nodejs
     secretspec
     kdePackages.spectacle
+    viu
   ];
 
   programs.fish = {
@@ -29,6 +30,7 @@
       expdesktop = "cd ~/nixconf && nix run github:nix-community/plasma-manager > modules/plasma/plasma.nix";
       hms = "nh home switch";
       update = "sudo pacman -Syu";
+      smt = "curl -sL https://lehrerfolg.de/host-stefan-schmit.png | viu -";
       zed = "zeditor";
     };
   };
