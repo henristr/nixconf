@@ -3,6 +3,7 @@
     enable = true;
     shortcuts = {
       ActivityManager.switch-to-activity-9700680a-2520-4c98-8ab8-eb0125185238 = [ ];
+      ActivityManager.switch-to-activity-b5ee8bb4-8753-40f4-a8ae-72afa11c9170 = [ ];
       "KDE Keyboard Layout Switcher"."Switch to Last-Used Keyboard Layout" = "Meta+Alt+L";
       "KDE Keyboard Layout Switcher"."Switch to Next Keyboard Layout" = "Meta+Alt+K";
       kmix.decrease_microphone_volume = "Microphone Volume Down";
@@ -52,7 +53,7 @@
       kwin.KrohnkiteLowerSurfaceCapacity = [ ];
       kwin.KrohnkiteMeta = [ ];
       kwin.KrohnkiteMonocleLayout = "Meta+M";
-      kwin.KrohnkiteNextLayout = "Meta+\\\\\\,none";
+      kwin.KrohnkiteNextLayout = "Meta+\\\\,none";
       kwin.KrohnkitePreviousLayout = "Meta+|";
       kwin.KrohnkiteQuarterLayout = [ ];
       kwin.KrohnkiteRaiseSurfaceCapacity = [ ];
@@ -228,12 +229,13 @@
       kwin."Window to Screen 7" = [ ];
       kwin.disableInputCapture = "Meta+Shift+Esc";
       kwin.view_actual_size = "Meta+0";
-      kwin.view_zoom_in = ["Meta++" "Meta+\x3d"];
+      kwin.view_zoom_in = ["Meta++" "Meta+="];
       kwin.view_zoom_out = "Meta+-";
       "kwin/$InverseAction"."Cycle Overview" = "Cycle Overview Opposite";
       "kwin/$InverseAction"."Cycle Overview Opposite" = "Cycle Overview";
       "kwin/$InverseAction"."Decrease Opacity" = "Increase Opacity";
       "kwin/$InverseAction".MoveZoomDown = "MoveZoomUp";
+      "kwin/$InverseAction".MoveZoomLeft = "MoveZoomRight";
       "kwin/$InverseAction".MoveZoomRight = "MoveZoomLeft";
       "kwin/$InverseAction".MoveZoomUp = "MoveZoomDown";
       "kwin/$InverseAction"."Switch One Desktop Down" = "Switch One Desktop Up";
@@ -259,7 +261,9 @@
       "kwin/$InverseAction"."Window Grow Horizontal" = "Window Shrink Horizontal";
       "kwin/$InverseAction"."Window Lower" = "Window Raise";
       "kwin/$InverseAction"."Window One Desktop Down" = "Window One Desktop Up";
+      "kwin/$InverseAction"."Window One Desktop Up" = "Window One Desktop Down";
       "kwin/$InverseAction"."Window One Desktop to the Left" = "Window One Desktop to the Right";
+      "kwin/$InverseAction"."Window One Desktop to the Right" = "Window One Desktop to the Left";
       "kwin/$InverseAction"."Window One Screen Down" = "Window One Screen Up";
       "kwin/$InverseAction"."Window One Screen to the Left" = "Window One Screen to the Right";
       "kwin/$InverseAction"."Window One Screen to the Right" = "Window One Screen to the Left";
@@ -267,12 +271,14 @@
       "kwin/$InverseAction"."Window Pack Left" = "Window Pack Right";
       "kwin/$InverseAction"."Window Pack Right" = "Window Pack Left";
       "kwin/$InverseAction"."Window Pack Up" = "Window Pack Down";
+      "kwin/$InverseAction"."Window Shrink Horizontal" = "Window Grow Horizontal";
       "kwin/$InverseAction"."Window Shrink Vertical" = "Window Grow Vertical";
       "kwin/$InverseAction"."Window to Next Desktop" = "Window to Previous Desktop";
       "kwin/$InverseAction"."Window to Next Screen" = "Window to Previous Screen";
       "kwin/$InverseAction"."Window to Previous Desktop" = "Window to Next Desktop";
       "kwin/$InverseAction"."Window to Previous Screen" = "Window to Next Screen";
       "kwin/$InverseAction".view_zoom_in = "view_zoom_out";
+      "kwin/$InverseAction".view_zoom_out = "view_zoom_in";
       mediacontrol.mediavolumedown = [ ];
       mediacontrol.mediavolumeup = [ ];
       mediacontrol.nextmedia = "Media Next";
@@ -340,6 +346,9 @@
       dolphinrc."KFileDialog Settings"."Places Icons Static Size" = 16;
       dolphinrc.PlacesPanel.IconSize = 16;
       kactivitymanagerdrc.activities."9700680a-2520-4c98-8ab8-eb0125185238" = "Standard";
+      kactivitymanagerdrc.activities.b5ee8bb4-8753-40f4-a8ae-72afa11c9170 = "Code";
+      kactivitymanagerdrc.activities-icons."9700680a-2520-4c98-8ab8-eb0125185238" = "AlphaPlot-symbolic";
+      kactivitymanagerdrc.activities-icons.b5ee8bb4-8753-40f4-a8ae-72afa11c9170 = "format-text-code";
       kcminputrc.Mouse.cursorTheme = "catppuccin-mocha-sapphire-cursors";
       kded5rc.Module-browserintegrationreminder.autoload = false;
       kded5rc.Module-device_automounter.autoload = false;
@@ -376,6 +385,8 @@
       kwinrc.Desktops.Id_1 = "29f98ec2-b335-4a65-a865-cbb88eddd8e9";
       kwinrc.Desktops.Number = 1;
       kwinrc.Desktops.Rows = 1;
+      kwinrc.Effect-overview.BorderActivate = 0;
+      kwinrc.ElectricBorders.Left = "ActivityManager";
       kwinrc.Plugins.krohnkiteEnabled = true;
       kwinrc.Script-krohnkite.screenGapBetween = 8;
       kwinrc.Script-krohnkite.screenGapBottom = 8;
@@ -383,13 +394,15 @@
       kwinrc.Script-krohnkite.screenGapRight = 8;
       kwinrc.Script-krohnkite.screenGapTop = 8;
       kwinrc."Tiling/29f98ec2-b335-4a65-a865-cbb88eddd8e9/44f528d9-9980-4dde-b45d-238c7ab0d758".padding = 4;
-      kwinrc."Tiling/29f98ec2-b335-4a65-a865-cbb88eddd8e9/44f528d9-9980-4dde-b45d-238c7ab0d758".tiles = "{\"layoutDirection\":\"horizontal\",\"tiles\":\x5b{\"width\":0.25},{\"width\":0.5},{\"width\":0.25}\x5d}";
+      kwinrc."Tiling/29f98ec2-b335-4a65-a865-cbb88eddd8e9/44f528d9-9980-4dde-b45d-238c7ab0d758".tiles = "{\"layoutDirection\":\"horizontal\",\"tiles\":x5b{\"width\":0.25},{\"width\":0.5},{\"width\":0.25}x5d}";
       kwinrc.Xwayland.Scale = 1;
       kwinrc."org.kde.kdecoration2".ButtonsOnLeft = "";
       kwinrc."org.kde.kdecoration2".ButtonsOnRight = "IAX";
       kwinrc."org.kde.kdecoration2".theme = "Breeze";
       plasma-localerc.Formats.LANG = "de_DE.UTF-8";
       plasmarc.Wallpapers.usersWallpapers = "/home/henri/nixconf/modules/plasma/wallpaper.jpg";
+      spectaclerc.ImageSave.translatedScreenshotsFolder = "Bildschirmfotos";
+      spectaclerc.VideoSave.translatedScreencastsFolder = "Bildschirmaufnahmen";
     };
     dataFile = {
 

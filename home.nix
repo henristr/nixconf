@@ -13,7 +13,9 @@
     bitwarden-desktop
     bitwarden-cli
     fetch
+    go
     nerd-fonts.jetbrains-mono
+    nodejs
     secretspec
   ];
 
