@@ -23,8 +23,18 @@
       source /usr/share/cachyos-fish-config/cachyos-config.fish
     '';
     shellAliases = {
+      expdesktop = "cd ~/nixconf && nix run github:nix-community/plasma-manager > modules/plasma/plasma.nix";
       hms = "nh home switch";
       update = "sudo pacman -Syu";
+    };
+  };
+
+  programs.git = {
+    enable = true;
+    settings = {
+      user.name = "henristr";
+      user.email = "strickerhenri@gmail.com";
+      init.defaultBranch = "main";
     };
   };
 
@@ -40,9 +50,9 @@
   };
 
   programs.wezterm = {
-      enable = true;
-      extraConfig = builtins.readFile ./config/wezterm/.wezterm.lua;
-    };
+    enable = true;
+    extraConfig = builtins.readFile ./config/wezterm/.wezterm.lua;
+  };
 
   programs.zed-editor = {
     enable = true;
