@@ -15,6 +15,7 @@
     fetch
     go
     nerd-fonts.jetbrains-mono
+    neohtop
     nodejs
     secretspec
     kdePackages.spectacle
@@ -27,6 +28,7 @@
       source /usr/share/cachyos-fish-config/cachyos-config.fish
     '';
     shellAliases = {
+      dockerinstall = "sudo pacman -S docker docker-compose docker-buildx && sudo systemctl enable --now docker && sudo usermod -aG docker henri";
       expdesktop = "cd ~/nixconf && nix run github:nix-community/plasma-manager > modules/plasma/plasma.nix";
       hms = "nh home switch";
       update = "sudo pacman -Syu";
@@ -68,6 +70,7 @@
 
   home.file = {
     ".config/fastfetch/config.jsonc".source = ./config/fastfetch/config.jsonc;
+    ".config/fastfetch/logo/catppuccin_logo.png".source = ./config/fastfetch/logo/catppuccin_logo.png;
   };
 
   home.sessionVariables = {
