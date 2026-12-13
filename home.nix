@@ -17,6 +17,7 @@
     nerd-fonts.jetbrains-mono
     nodejs
     secretspec
+    kdePackages.spectacle
   ];
 
   programs.fish = {
