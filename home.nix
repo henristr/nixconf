@@ -20,11 +20,11 @@
   home.packages = with pkgs; [
     alejandra
     bitwarden-cli
+    fastfetch
     fetch
     go
     nerd-fonts.jetbrains-mono
     nodejs
-    secretspec
     tack
     viu
   ];
@@ -32,7 +32,9 @@
   programs.fish = {
     enable = true;
     interactiveShellInit = ''
-      source /usr/share/cachyos-fish-config/cachyos-config.fish
+      if test -f /usr/share/cachyos-fish-config/cachyos-config.fish
+        source /usr/share/cachyos-fish-config/cachyos-config.fish
+      end
     '';
     shellAliases = {
       dockerinstall = "sudo pacman -S docker docker-compose docker-buildx && sudo systemctl enable --now docker && sudo usermod -aG docker henri";
@@ -58,6 +60,14 @@
     flake = "/home/henri/nixconf";
   };
 
+  programs.secretspec = {
+    enable = true;
+    settings.defaults = {
+      profile = "default";
+      provider = "bw";
+    };
+  };
+
   programs.starship = {
     enable = true;
     enableFishIntegration = true;
@@ -71,11 +81,9 @@
     ".config/fastfetch/logo/catppuccin_logo.png".source = ./config/fastfetch/logo/catppuccin_logo.png;
   };
 
-  home.sessionVariables = {
-  };
+  home.sessionVariables = {};
 
-  systemd.user.sessionVariables = {
-  };
+  systemd.user.sessionVariables = {};
 
   programs.home-manager.enable = true;
 }
