@@ -1,0 +1,12 @@
+[all_follow]
+nixpkgs = "nixpkgs"
+
+[inputs.nixpkgs]
+url = "github:nixos/nixpkgs/nixpkgs-unstable"
+
+[inputs.home-manager]
+url = "github:nix-community/home-manager"
+
+[inputs.plasma-manager]
+url = "github:nix-community/plasma-manager"
+follows = { home-manager = "home-manager" }

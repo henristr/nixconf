@@ -1,0 +1,34 @@
+{
+  "$declared": {
+    "home-manager": "github:nix-community/home-manager",
+    "nixpkgs": "github:nixos/nixpkgs/nixpkgs-unstable",
+    "plasma-manager": "github:nix-community/plasma-manager"
+  },
+  "home-manager": {
+    "type": "github",
+    "owner": "nix-community",
+    "repo": "home-manager",
+    "rev": "e07373d2912055ee814b53067971ab098ac153d6",
+    "narHash": "sha256-Pxvay1c8AFqkWxksNkV3MF1vt8HlNSbP+hqBeVnub4U=",
+    "lastModified": 1797138132,
+    "public": true
+  },
+  "nixpkgs": {
+    "type": "github",
+    "owner": "nixos",
+    "repo": "nixpkgs",
+    "rev": "5845f98838c97f955775009bea141c8e442b692c",
+    "narHash": "sha256-9VCZAHS3oQT7vzDKhjNkBHUmtvBx/83xRaDsR0+qYyc=",
+    "lastModified": 1797024251,
+    "public": true
+  },
+  "plasma-manager": {
+    "type": "github",
+    "owner": "nix-community",
+    "repo": "plasma-manager",
+    "rev": "d6a5bbf2124e734318b295fc6ed482611bf210dc",
+    "narHash": "sha256-Z0iM55+w5aV4in4HWxaW59f2GmDpcpD6imwwUJmgbzg=",
+    "lastModified": 1797184887,
+    "public": true
+  }
+}

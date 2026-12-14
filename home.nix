@@ -1,8 +1,17 @@
 {
   config,
   pkgs,
+  lib,
+  hostname,
   ...
 }: {
+  imports =
+    [
+    ]
+    ++ lib.optionals (hostname == "cachyos-vm") [
+      ./modules/gui/gui.nix
+    ];
+
   home.username = "henri";
   home.homeDirectory = "/home/henri";
 
@@ -10,15 +19,13 @@
 
   home.packages = with pkgs; [
     alejandra
-    bitwarden-desktop
     bitwarden-cli
     fetch
     go
     nerd-fonts.jetbrains-mono
-    neohtop
     nodejs
     secretspec
-    kdePackages.spectacle
+    tack
     viu
   ];
 
@@ -57,15 +64,6 @@
     settings = fromTOML (builtins.readFile ./config/starship/starship.toml);
   };
 
-  programs.wezterm = {
-    enable = true;
-    extraConfig = builtins.readFile ./config/wezterm/.wezterm.lua;
-  };
-
-  programs.zed-editor = {
-    enable = true;
-  };
-
   targets.genericLinux.enable = true;
 
   home.file = {
@@ -74,13 +72,9 @@
   };
 
   home.sessionVariables = {
-    ZED_ALLOW_EMULATED_GPU = 1;
-    SSH_AUTH_SOCK = "${config.home.homeDirectory}/.bitwarden-ssh-agent.sock";
   };
 
   systemd.user.sessionVariables = {
-    ZED_ALLOW_EMULATED_GPU = 1;
-    SSH_AUTH_SOCK = "${config.home.homeDirectory}/.bitwarden-ssh-agent.sock";
   };
 
   programs.home-manager.enable = true;

@@ -1,37 +1,35 @@
 {
   description = "Home Manager configuration of henri";
 
-  inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-unstable";
+  inputs = {};
 
-    home-manager = {
-      url = "github:nix-community/home-manager";
-      inputs.nixpkgs.follows = "nixpkgs";
+  outputs = {self, ...} @ args: let
+    inputs = (import ./.tack) {
+      overrides = args.tackOverrides or {};
     };
 
-    plasma-manager = {
-      url = "github:nix-community/plasma-manager";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.home-manager.follows = "home-manager";
-    };
-  };
-
-  outputs = {
-    nixpkgs,
-    home-manager,
-    plasma-manager,
-    ...
-  }: let
     system = "x86_64-linux";
-    pkgs = nixpkgs.legacyPackages.${system};
+    pkgs = inputs.nixpkgs.legacyPackages.${system};
   in {
-    homeConfigurations."henri" = home-manager.lib.homeManagerConfiguration {
-      inherit pkgs;
-      modules = [
-        plasma-manager.homeModules.plasma-manager
-        ./home.nix
-        ./modules/plasma/plasma.nix
-      ];
+    homeConfigurations = {
+      "henri@cachyos-vm" = inputs.home-manager.lib.homeManagerConfiguration {
+        inherit pkgs;
+        extraSpecialArgs = {hostname = "cachyos-vm";};
+        modules = [
+          inputs.plasma-manager.homeModules.plasma-manager
+          ./home.nix
+          ./modules/plasma/plasma.nix
+        ];
+      };
+
+      "henri@Windows" = inputs.home-manager.lib.homeManagerConfiguration {
+        inherit pkgs;
+        extraSpecialArgs = {hostname = "wsl";};
+        modules = [
+          inputs.plasma-manager.homeModules.plasma-manager
+          ./home.nix
+        ];
+      };
     };
   };
 }
