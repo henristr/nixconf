@@ -18,6 +18,13 @@
     enable = true;
   };
 
+  programs.fish = {
+    enable = true;
+    shellAliases = {
+      zed = "zeditor";
+    };
+  };
+
   home.sessionVariables = {
     ZED_ALLOW_EMULATED_GPU = 1;
     SSH_AUTH_SOCK = "${config.home.homeDirectory}/.bitwarden-ssh-agent.sock";

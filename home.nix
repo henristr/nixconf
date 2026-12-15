@@ -10,6 +10,9 @@
     ]
     ++ lib.optionals (hostname == "cachyos-vm") [
       ./modules/gui/gui.nix
+    ]
+    ++ lib.optionals (hostname == "wsl") [
+      ./modules/wsl/wsl.nix
     ];
 
   home.username = "henri";
@@ -42,7 +45,6 @@
       hms = "nh home switch";
       update = "sudo pacman -Syu";
       smt = "curl -sL https://lehrerfolg.de/host-stefan-schmit.png | viu -";
-      zed = "zeditor";
     };
   };
 
