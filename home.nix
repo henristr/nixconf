@@ -13,6 +13,9 @@
     ]
     ++ lib.optionals (hostname == "wsl") [
       ./modules/wsl/wsl.nix
+    ]
+    ++ lib.optionals (hostname == "smtpad") [
+      ./modules/gui/gui.nix
     ];
 
   home.username = "henri";

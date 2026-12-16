@@ -30,6 +30,17 @@
           ./home.nix
         ];
       };
+
+      "henri@smtpad" = inputs.home-manager.lib.homeManagerConfiguration {
+        inherit pkgs;
+        extraSpecialArgs = {hostname = "smtpad";};
+        modules = [
+          inputs.plasma-manager.homeModules.plasma-manager
+          ./home.nix
+          ./modules/plasma/plasma.nix
+        ];
+      };
+
     };
   };
 }
