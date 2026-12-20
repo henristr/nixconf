@@ -36,20 +36,14 @@
   ];
 
   programs.fish = {
-    enable = true;
-    interactiveShellInit = ''
-      if test -f /usr/share/cachyos-fish-config/cachyos-config.fish
-        source /usr/share/cachyos-fish-config/cachyos-config.fish
-      end
-    '';
-    shellAliases = {
-      dockerinstall = "sudo pacman -S docker docker-compose docker-buildx && sudo systemctl enable --now docker && sudo usermod -aG docker henri";
-      expdesktop = "cd ~/nixconf && nix run github:nix-community/plasma-manager > modules/plasma/plasma.nix";
-      hms = "nh home switch";
-      update = "sudo pacman -Syu";
-      smt = "curl -sL https://lehrerfolg.de/host-stefan-schmit.png | viu -";
-    };
+  enable = true;
+  shellAliases = {
+    hms = "nh home switch";
+    expdesktop = "cd ~/nixconf && nix run github:nix-community/plasma-manager > modules/plasma/plasma.nix";
+    smt = "curl -sL https://lehrerfolg.de/host-stefan-schmit.png | viu -";
   };
+  interactiveShellInit = builtins.readFile ./config/fish/config.fish;
+};
 
   programs.git = {
     enable = true;
