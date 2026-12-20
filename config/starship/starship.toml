@@ -43,7 +43,7 @@ color_purple = '#b48ead'
 
 [os]
 disabled = false
-symbols = { Arch = "\uf303 ", CachyOS = "\uf303 ", Unknown = "\uf31a " }
+symbols = { Arch = "\uf303 ", CachyOS = "\uf303 ", RaspberryPiOS = "\uf315 ", Unknown = "\uf31a " }
 style = 'fg:color_bg bg:color_fg'
 format = '[  $symbol ]($style)'
 
