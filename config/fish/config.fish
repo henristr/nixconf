@@ -102,3 +102,5 @@ alias fgrep='fgrep --color=auto'
 alias egrep='egrep --color=auto'
 alias tb='nc termbin.com 9999'
 alias jctl='journalctl -p 3 -xb'
+
+source /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.fish

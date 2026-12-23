@@ -30,9 +30,11 @@
     fetch
     go
     nerd-fonts.jetbrains-mono
+    neovim
     nodejs
     tack
     viu
+    yazi
   ];
 
   programs.fish = {
