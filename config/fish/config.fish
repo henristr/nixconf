@@ -104,3 +104,15 @@ alias tb='nc termbin.com 9999'
 alias jctl='journalctl -p 3 -xb'
 
 source /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.fish
+
+## SSH-Agent
+if status is-interactive; and not set -q SSH_AUTH_SOCK
+    mkdir -p -m 700 ~/.ssh
+    set -gx SSH_AUTH_SOCK ~/.ssh/agent.sock
+
+    ssh-add -l >/dev/null 2>&1
+    if test $status -eq 2 # kein Agent erreichbar
+        rm -f $SSH_AUTH_SOCK
+        ssh-agent -a $SSH_AUTH_SOCK >/dev/null
+    end
+end
