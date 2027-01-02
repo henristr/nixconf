@@ -80,6 +80,7 @@
   home.file = {
     ".config/fastfetch/config.jsonc".source = ./config/fastfetch/config.jsonc;
     ".config/fastfetch/logo/catppuccin_logo.png".source = ./config/fastfetch/logo/catppuccin_logo.png;
+    ".config/nvim".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nixconf/config/nvim";
   };
 
   home.sessionVariables = {};
