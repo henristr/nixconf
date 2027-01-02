@@ -5,6 +5,7 @@
 }: {
   home.packages = with pkgs; [
     bitwarden-desktop
+    mission-center
     neohtop
     kdePackages.spectacle
   ];
